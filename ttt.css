@@ -1,0 +1,67 @@
+:root {
+    --glow-color: #d946ef; 
+    --bg-dark: #161b2d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+body {
+    background: radial-gradient(circle at bottom left, #4b0b7a, #000 70%);
+    color: #fff; min-height: 100vh; overflow: hidden;
+}
+
+/* NAVBAR */
+nav { display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; }
+nav ul { display: flex; list-style: none; gap: 30px; }
+nav ul li { color: #aaa; cursor: pointer; transition: 0.3s; }
+nav ul li.active { color: var(--glow-color); position: relative; }
+.signup { background: var(--glow-color); padding: 8px 20px; border-radius: 6px; color: #fff; border: none; cursor: pointer; }
+
+/* CONTAINER */
+.container { display: flex; justify-content: space-between; align-items: center; padding: 0 80px; height: calc(100vh - 120px); }
+
+/* TEXT SECTION */
+.text-section { width: 50%; text-align: right; }
+.main-title { font-size: 32px; color: var(--glow-color); margin-bottom: 10px; }
+.sub-title { font-size: 24px; margin-bottom: 5px; }
+.description { color: #ccc; margin-bottom: 25px; }
+
+/* BENTO GRID */
+.bento-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;
+    grid-template-areas: "c3 c2 c1" "c4 c5 c5";
+}
+
+.card {
+    background: var(--bg-dark); border-radius: 15px; padding: 25px;
+    position: relative; overflow: hidden; display: flex; align-items: center;
+    justify-content: center; text-align: center; cursor: pointer; z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s;
+}
+
+/* الخيط البنفسجي الدوار عند الضغط */
+.card::before {
+    content: ''; position: absolute; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, var(--glow-color), transparent 25%);
+    animation: rotate 3s linear infinite; z-index: -2; opacity: 0;
+}
+.card::after { content: ''; position: absolute; inset: 2px; background: var(--bg-dark); border-radius: 13px; z-index: -1; opacity: 0; }
+
+.card:active { transform: scale(0.96); box-shadow: 0 0 40px 10px rgba(217, 70, 239, 0.4); }
+.card:active::before, .card:active::after { opacity: 1; }
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* LOGO AREA */
+.logo-area { width: 50%; position: relative; display: flex; flex-direction: column; align-items: center; }
+.logo-container { position: relative; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; }
+.main-logo { width: 450px; z-index: 5; filter: drop-shadow(0 0 15px rgba(217,70,239,0.3)); }
+.orbit-circle { position: absolute; width: 320px; height: 160px; border: 2px solid rgba(217,70,239,0.4); border-radius: 50%; transform: rotate(-20deg); }
+
+.brand-footer { text-align: center; margin-top: 20px; }
+.line { width: 150px; height: 1px; background: #555; margin: 10px auto; }
+.brand-footer span { font-size: 14px; color: #888; letter-spacing: 2px; }
+
+/* STARS */
+.star { position: absolute; width: 6px; height: 6px; background: #fff; transform: rotate(45deg); opacity: 0.5; }
+.star.one { bottom: 100px; left: 100px; }
